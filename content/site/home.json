@@ -283,13 +283,13 @@
             "name": "Yoga Lawn",
             "text": "An open lawn for morning yoga.",
             "img": "/img/exterior-1.webp",
-            "standIn": true
+            "standIn": false
           },
           {
             "name": "Jogging Track",
             "text": "A jogging track within the property.",
             "img": "/img/main-banner.webp",
-            "standIn": true
+            "standIn": false
           }
         ]
       }
