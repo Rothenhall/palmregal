@@ -34,31 +34,31 @@
     "place": "Gopalpur on Sea, Odisha",
     "slides": [
       {
-        "_template": "videoSlide",
-        "video": "/media/hero-day-aerial-desktop.mp4",
-        "videoMobile": "/media/hero-day-aerial-mobile.mp4",
         "poster": "/media/hero-day-aerial-poster.webp",
         "posterMobile": "/media/hero-day-aerial-poster-mobile.webp",
-        "alt": "Flying in over Palm Regal by day: three white blocks around the garden and the children's play area",
         "title": "A home by the sea,",
         "em": "wrapped in green.",
-        "seconds": 9
+        "alt": "Flying in over Palm Regal by day: three white blocks around the garden and the children's play area",
+        "seconds": 9,
+        "video": "/media/hero-day-aerial-desktop.mp4",
+        "videoMobile": "/media/hero-day-aerial-mobile.mp4",
+        "_template": "videoSlide"
       },
       {
-        "_template": "photoSlide",
         "image": "/img/exterior-2.webp",
-        "alt": "The palm-lined garden path at Palm Regal",
         "title": "Palms and lawns,",
         "em": "all around your suite.",
-        "seconds": 7
+        "alt": "The palm-lined garden path at Palm Regal",
+        "seconds": 7,
+        "_template": "photoSlide"
       },
       {
-        "_template": "photoSlide",
         "image": "/img/sea-view-deck.webp",
-        "alt": "The sea view deck looking out over the Bay of Bengal",
         "title": "The Bay of Bengal,",
         "em": "from the deck.",
-        "seconds": 7
+        "alt": "The sea view deck looking out over the Bay of Bengal",
+        "seconds": 7,
+        "_template": "photoSlide"
       }
     ]
   },
@@ -71,7 +71,7 @@
     "walkHint": "Scroll to walk through each suite",
     "suites": [
       {
-        "name": "One Bedroom Suite",
+        "name": "One Bedroom Room",
         "long": "Your own living room, a bedroom, a kitchenette and a private balcony over the gardens. Room for three, with the convertible sofa bed in the living area.",
         "guests": "Up to 3",
         "size": "627 sq ft",
@@ -364,110 +364,110 @@
     "photos": [
       {
         "src": "/img/exterior-2.webp",
-        "alt": "Palm-lined garden path",
         "cap": "The garden path",
+        "alt": "Palm-lined garden path",
         "group": "Grounds"
       },
       {
         "src": "/img/exterior-1.webp",
-        "alt": "Resort building and lawns",
         "cap": "The lawns",
+        "alt": "Resort building and lawns",
         "group": "Grounds"
       },
       {
         "src": "/img/main-banner.webp",
-        "alt": "Lit walkway at night",
         "cap": "After dark",
+        "alt": "Lit walkway at night",
         "group": "Grounds"
       },
       {
         "src": "/img/temple.webp",
-        "alt": "Temple in the grounds",
         "cap": "The temple",
+        "alt": "Temple in the grounds",
         "group": "Grounds"
       },
       {
         "src": "/img/amphitheatre.webp",
-        "alt": "Lawns and amphitheatre",
         "cap": "Amphitheatre",
+        "alt": "Lawns and amphitheatre",
         "group": "Grounds"
       },
       {
         "src": "/img/living-room.webp",
-        "alt": "Suite living room",
         "cap": "Living room",
+        "alt": "Suite living room",
         "group": "Suites"
       },
       {
         "src": "/img/bedroom-1.webp",
-        "alt": "Suite bedroom",
         "cap": "Bedroom",
+        "alt": "Suite bedroom",
         "group": "Suites"
       },
       {
         "src": "/img/bedroom-2.webp",
-        "alt": "Suite bedroom",
         "cap": "Bedroom",
+        "alt": "Suite bedroom",
         "group": "Suites"
       },
       {
         "src": "/img/kitchen.webp",
-        "alt": "Suite kitchenette",
         "cap": "Kitchenette",
+        "alt": "Suite kitchenette",
         "group": "Suites"
       },
       {
         "src": "/img/view-1.webp",
-        "alt": "Bedroom with balcony door",
         "cap": "Balcony bedroom",
+        "alt": "Bedroom with balcony door",
         "group": "Suites"
       },
       {
         "src": "/img/view-2.webp",
-        "alt": "Balcony over the gardens",
         "cap": "Balcony view",
+        "alt": "Balcony over the gardens",
         "group": "Suites"
       },
       {
         "src": "/img/pool.webp",
-        "alt": "The pool at dusk",
         "cap": "The pool",
+        "alt": "The pool at dusk",
         "group": "Facilities"
       },
       {
         "src": "/img/game-room.webp",
-        "alt": "Gaming lounge",
         "cap": "GO PLAY lounge",
+        "alt": "Gaming lounge",
         "group": "Facilities"
       },
       {
         "src": "/img/gym.webp",
-        "alt": "Gym",
         "cap": "The gym",
+        "alt": "Gym",
         "group": "Facilities"
       },
       {
         "src": "/img/children-play.webp",
-        "alt": "Children's play area",
         "cap": "Play area",
+        "alt": "Children's play area",
         "group": "Facilities"
       },
       {
         "src": "/img/sea-view-deck.webp",
-        "alt": "Sea view deck",
         "cap": "Sea view deck",
+        "alt": "Sea view deck",
         "group": "Sea"
       },
       {
         "src": "/img/beach-evening.webp",
-        "alt": "Gopalpur beach in the evening",
         "cap": "Gopalpur beach",
+        "alt": "Gopalpur beach in the evening",
         "group": "Sea"
       },
       {
         "src": "/img/pet-friendly.webp",
-        "alt": "A dog on the lawn",
         "cap": "Pets welcome",
+        "alt": "A dog on the lawn",
         "group": "Grounds"
       }
     ]
@@ -477,6 +477,13 @@
     "eyebrow": "Guest words",
     "heading": "What our guests say",
     "intro": "",
+    "overall": {
+      "rating": 4.7,
+      "count": 1639,
+      "source": "Google",
+      "link": "https://www.google.com/travel/search?q=palm%20regal&g2lb=4965990%2C72471280%2C72573224%2C72686036%2C72803964%2C72882230%2C73064764%2C121529350%2C121608706%2C121738283%2C121921501%2C121951222%2C121960738%2C122078727%2C122093076%2C122097177%2C122134888%2C122147524%2C122172427%2C122258383&hl=en-IN&gl=in&cs=1&ssta=1&ts=CAEaSQorEicyJTB4M2EzZDU5NWFlYzY1OTQzZDoweGEwNWQzOWQxZWZjNWY5OWUaABIaEhQKBwjqDxAMGBcSBwjqDxAMGBgYATICEAAqCQoFOgNJTlIaAA&qs=CAE4AkIJCZ75xe_ROV2g&ictx=111",
+      "asOf": "2026-11-16"
+    },
     "items": [
       {
         "quote": "We had an absolutely wonderful stay here with family and kids. The resort is incredibly family-friendly, offering a perfect blend of relaxation for the adults and plenty of fun activities to keep the children happily entertained. The staff went out of their way to make us feel welcome, and the hospitality was top-notch. Highly recommended for anyone looking to spend quality time with their loved ones in a beautiful setting!",
@@ -485,8 +492,7 @@
         "stayed": null,
         "rating": 5,
         "source": "Google",
-        "link": null,
-        "photo": null
+        "link": null
       },
       {
         "quote": "Amazing stay, we stayed during our road trip from Bangalore to Kolkata with 2 dogs and the stay was comfortable. They have an in house restaurant where the food quality is top notch and the price is also very reasonable. I highly recommend the palm regal resorts at Gopalpur. I will come back soon.",
@@ -495,8 +501,7 @@
         "stayed": null,
         "rating": 5,
         "source": "Google",
-        "link": null,
-        "photo": null
+        "link": null
       },
       {
         "quote": "We recently stay here, it was fabulous. Rooms are fully furnished and clean,also comfortable for children. They provide a induction and tea maker ,some tea/coffee Cups and plates also . Actually it's like a 1bhk apartment. Staffs behaviour is nice polite. Overall we had a great time.Cost is budget friendly. Thankyou palm Regal",
@@ -505,8 +510,7 @@
         "stayed": null,
         "rating": 5,
         "source": "Google",
-        "link": null,
-        "photo": null
+        "link": null
       },
       {
         "quote": "It was an amazing experience with Palm regal resort home stay.\nStaff was so helpful and all the things are managed very promptly. Overall a excellent experience, will come back again.\nThank you team..!!",
@@ -515,8 +519,7 @@
         "stayed": null,
         "rating": 5,
         "source": "Google",
-        "link": null,
-        "photo": null
+        "link": null
       },
       {
         "quote": "Palm Regal Resort Homestay at Gopalpur exceeded my expectations. … The spacious 1BHK room with a balcony was comfortable, clean, and well-maintained. … Beach is merely 500-700 mtrs away, as well part of Gopalpur Sea Beach is visible from room balcony. Highly recommended if you’re looking for a comfortable, spacious, and well-equipped stay in Gopalpur. Great value for money!",
@@ -525,8 +528,7 @@
         "stayed": null,
         "rating": 5,
         "source": "Google",
-        "link": null,
-        "photo": null
+        "link": null
       },
       {
         "quote": "Had a very pleasant experience staying over here. Food is also good here and lots of amenities to enjoy. Overall a nice weekend stay location.",
@@ -535,17 +537,9 @@
         "stayed": null,
         "rating": 5,
         "source": "Google",
-        "link": null,
-        "photo": null
+        "link": null
       }
-    ],
-    "overall": {
-      "rating": 4.7,
-      "count": 1639,
-      "source": "Google",
-      "link": "https://www.google.com/travel/search?q=palm%20regal&g2lb=4965990%2C72471280%2C72573224%2C72686036%2C72803964%2C72882230%2C73064764%2C121529350%2C121608706%2C121738283%2C121921501%2C121951222%2C121960738%2C122078727%2C122093076%2C122097177%2C122134888%2C122147524%2C122172427%2C122258383&hl=en-IN&gl=in&cs=1&ssta=1&ts=CAEaSQorEicyJTB4M2EzZDU5NWFlYzY1OTQzZDoweGEwNWQzOWQxZWZjNWY5OWUaABIaEhQKBwjqDxAMGBcSBwjqDxAMGBgYATICEAAqCQoFOgNJTlIaAA&qs=CAE4AkIJCZ75xe_ROV2g&ictx=111",
-      "asOf": "2026-11-16"
-    }
+    ]
   },
   "faqSection": {
     "eyebrow": "Before you arrive",
