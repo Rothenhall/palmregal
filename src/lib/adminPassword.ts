@@ -11,7 +11,7 @@ import bundled from '../../content/admin.json';
 import { editContentFile, ghConfigFromEnv, readContentFile } from '@/lib/insights/website';
 
 const FILE = 'content/admin.json';
-/* bcrypt hash of the starting password (PalmRegal*123), used until the team chooses its own */
+/* bcrypt hash of the starting password, used until the team chooses its own in Admin → Password */
 const DEFAULT_HASH = '$2b$12$eUghZ3SzihfZ4t.ANlGq9e.BsHa2bwsYohzwARps3S4xp./jn4oIW';
 export const MAX_TRIES = 8, WINDOW_MS = 15 * 60_000;
 export const MIN_LENGTH = 10;

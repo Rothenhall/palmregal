@@ -7,8 +7,6 @@ if (!password) {
   process.exit(1);
 }
 const hash = bcrypt.hashSync(password, 12);
-const backslash = String.fromCharCode(92);
-console.log('\nFor Vercel (Project Settings > Environment Variables), paste as is:');
-console.log(`ADMIN_PASSWORD_HASH=${hash}`);
-console.log('\nFor .env.local, every dollar sign must be escaped with a backslash:');
-console.log(`ADMIN_PASSWORD_HASH=${hash.split('$').join(backslash + '$')}\n`);
+// The admin password is changed in Admin → Password; this prints a hash for setting it by hand if ever needed.
+console.log('\nPut this in content/admin.json as "passwordHash":');
+console.log(`${hash}\n`);

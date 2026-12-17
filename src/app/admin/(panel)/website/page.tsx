@@ -1,4 +1,5 @@
 import { ArrowUpRight, CheckCircle2, CircleAlert, Globe, Image as ImageIcon, PenLine, Type } from 'lucide-react';
+import { SITE_URL } from '@/lib/siteUrl';
 import { content } from '@/content/site';
 import { siteHealth } from '@/lib/insights/health';
 import { Badge, EmptyState, PageHeader, Section, btn } from '../../_ui/ui';
@@ -10,7 +11,7 @@ export const metadata = { title: 'Website status' };
 export const dynamic = 'force-dynamic';
 
 const EDITOR = '/admin/editor/#/~/admin/preview/';
-const LIVE = process.env.NEXT_PUBLIC_SITE_URL || '/';
+const LIVE = process.env.NEXT_PUBLIC_SITE_URL ? SITE_URL : '/';
 
 export default async function Page() {
   const [status, health] = await Promise.all([getSiteStatus(), siteHealth(content as unknown as Record<string, unknown>)]);

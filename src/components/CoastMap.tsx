@@ -224,21 +224,31 @@ export function CoastMap({ immersive = false, headingAs = 'h1', headingId = 'loc
         const px = (pts[id][0] - vx) * s, py = (pts[id][1] - vy) * s, half = sw <= 760 ? 82 : 130;
         const edge = px < half ? 'l' : px > sw - half ? 'r' : '';
         /* on a phone the heading covers the top of the stage, so a pin in its upper part shows its photo below */
-        let card = py < (sw <= 760 ? sh * .45 : 210) ? 'below' : 'above';
+        let card = py < (sw <= 760 ? sh * .45 : 210) ? 'below' : 'above', nudge = 0;
         /* on a wider screen the photo must never sit over the heading's words: when the usual side would cover
-           them, take the other side; when both would, the side that covers less */
+           them, take the other side; when both would, slide the photo sideways just clear of the words, as long as
+           its pin stays under it and it stays on screen; failing that, the side that covers less */
         if (sw > 760 && copyBox) {
-          const W = 240, H = 150, gap = 34;
+          const W = 240, H = 150, gap = 34, box = copyBox;
           const left = edge === 'l' ? px - 22 : edge === 'r' ? px - W + 22 : px - W / 2;
-          const cover = (c: string) => {
+          const cover = (c: string, dx = 0) => {
             const top = c === 'above' ? py - gap - H : py + gap, bottom = top + H;
-            const ox = Math.max(0, Math.min(left + W, copyBox.right) - Math.max(left, copyBox.left));
-            const oy = Math.max(0, Math.min(bottom, copyBox.bottom) - Math.max(top, copyBox.top));
+            const ox = Math.max(0, Math.min(left + dx + W, box.right) - Math.max(left + dx, box.left));
+            const oy = Math.max(0, Math.min(bottom, box.bottom) - Math.max(top, box.top));
             return ox * oy + (top < 0 || bottom > sh ? W * H : 0);
           };
           const other = card === 'above' ? 'below' : 'above';
-          if (cover(card) > 0 && cover(other) < cover(card)) card = other;
+          if (cover(card) > 0) {
+            const dx = Math.ceil(box.right - left);
+            const fits = dx > 0 && left + dx + 22 <= px && left + dx + W <= sw - 8;
+            if (cover(other) === 0) card = other;
+            else if (fits && cover(card, dx) === 0) nudge = dx;
+            else if (fits && cover(other, dx) === 0) { card = other; nudge = dx; }
+            else if (cover(other) < cover(card)) card = other;
+          }
         }
+        const nx = nudge ? nudge + 'px' : '';
+        if (el.style.getPropertyValue('--nx') !== nx) { if (nx) el.style.setProperty('--nx', nx); else el.style.removeProperty('--nx'); }
         if (el.dataset.card !== card) el.dataset.card = card;
         if (el.dataset.edge !== edge) el.dataset.edge = edge;
       }

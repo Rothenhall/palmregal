@@ -21,11 +21,9 @@ npm start            # next start, http://localhost:3000
 
 ### Admin sign-in
 
-Copy `.env.example` to `.env.local` and fill it in:
+Copy `.env.example` to `.env.local` and set `AUTH_SECRET` (`npx auth secret`, or `openssl rand -base64 32`). It signs the admin session cookie.
 
-- `AUTH_SECRET`: `npx auth secret` (or `openssl rand -base64 32`)
-- `ADMIN_EMAIL`: the admin login
-- `ADMIN_PASSWORD_HASH`: run `node scripts/hash-password.mjs "your password"`. In `.env` files each `$` must be escaped with a backslash (the script prints that form); in Vercel paste the plain hash.
+The admin has one shared password for the resort team (no email). It is stored only as a bcrypt hash in `content/admin.json` (logic in `src/lib/adminPassword.ts`). Change it in **Admin → Password**: on the live site that saves a new hash to `content/admin.json` on the site's branch through GitHub (needs `GITHUB_PAT`); on a developer's computer it writes the local file. Until it is changed, the starting password applies, so change it as soon as the admin is first opened. `node scripts/hash-password.mjs "a password"` prints a hash if you ever need to set `passwordHash` in `content/admin.json` by hand. Eight wrong tries from one network pause sign-in for 15 minutes.
 
 Then open `/admin`. It lives in `src/app/admin` with its own root layout and CSS, guarded by `src/middleware.ts` (matcher `/admin` only) and the panel layout. Auth config is in `src/auth.config.ts` and `src/auth.ts` (Auth.js v5, credentials, JWT sessions, no database; add Google in `src/auth.ts`). The public site is in `src/app/(site)`.
 
@@ -72,7 +70,7 @@ Items marked `pending` in `content/site/home.json`. Set `NEXT_PUBLIC_DRAFT=true`
 
 ## Deploy
 
-Push to GitHub and import in Vercel (framework: Next.js; no output directory needed). Set these environment variables for Production: `NEXT_PUBLIC_SITE_URL` (the live domain), `AUTH_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`. The homepage is still served as static HTML from the CDN; only `/admin` and `/api/auth` run on the server.
+Push to GitHub and import in Vercel (framework: Next.js; no output directory needed). Set these environment variables for Production: `NEXT_PUBLIC_SITE_URL` (the live domain, `https://www.palmregalresort.com`; used for link previews, the canonical link, `robots.txt` and `sitemap.xml`), `AUTH_SECRET`, plus the Edit site and chatbot variables in `.env.example`. The homepage is still served as static HTML from the CDN; only `/admin` and `/api/auth` run on the server.
 
 ## Edit site (visual editor)
 

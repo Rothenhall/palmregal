@@ -1129,6 +1129,8 @@ html:not(.motion) .dcard { position: relative; top: 0 }
   opacity: 0; translate: var(--cx) 10px; scale: .94; transform-origin: 50% 100%; pointer-events: none;
   transition: opacity .6s var(--ease-soft), translate .8s var(--ease), scale .8s var(--ease) }
 .cpin-photo img { display: block; width: 100%; height: 100%; object-fit: cover }
+/* slid sideways (set by the map) when its pin sits beside the heading, so the photo clears the words */
+.cpin-photo { transform: translateX(var(--nx, 0px)) }
 .cpin.shows .cpin-photo { opacity: 1; translate: var(--cx) 0; scale: 1 }
 .cpin[data-card="below"] .cpin-photo { bottom: auto; top: calc(50% + var(--d) / 2 + 14px); transform-origin: 50% 0; translate: var(--cx) -10px }
 .cpin.shows[data-card="below"] .cpin-photo { translate: var(--cx) 0 }
