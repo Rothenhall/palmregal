@@ -201,6 +201,18 @@ export function CoastMap({ immersive = false, headingAs = 'h1', headingId = 'loc
       settle.current = window.setTimeout(() => commit(vx, vy, c.w, h, s), 140);
     }
     const at = (p: P) => `translate3d(${((p[0] - vx) * s).toFixed(1)}px, ${((p[1] - vy) * s).toFixed(1)}px, 0)`;
+    /* the heading's words (title and lede), measured in the stage's own coordinates, with a little breathing room */
+    let copyBox: { left: number; right: number; top: number; bottom: number } | null = null;
+    if (immersive && sw > 760 && stage.current) {
+      const st = stage.current.getBoundingClientRect();
+      for (const w of root.current?.querySelectorAll<HTMLElement>('.ctour-title, .ctour-heading-copy') ?? []) {
+        /* the words themselves, not the block around them (a heading block can run wider than its text) */
+        const range = document.createRange(); range.selectNodeContents(w);
+        const r = range.getBoundingClientRect(); if (!r.width) continue;
+        const b = { left: r.left - st.left - 16, right: r.right - st.left + 16, top: r.top - st.top - 16, bottom: r.bottom - st.top + 16 };
+        copyBox = copyBox ? { left: Math.min(copyBox.left, b.left), right: Math.max(copyBox.right, b.right), top: Math.min(copyBox.top, b.top), bottom: Math.max(copyBox.bottom, b.bottom) } : b;
+      }
+    }
     /* a label near the right edge sits to the left of its pin, so it is never cut off */
     for (const id of PINS) {
       const el = pinEls.current[id]; if (!el) continue;
@@ -210,8 +222,23 @@ export function CoastMap({ immersive = false, headingAs = 'h1', headingId = 'loc
       if (el.dataset.flip !== flip) el.dataset.flip = flip;
       if (el.classList.contains('has-photo')) {
         const px = (pts[id][0] - vx) * s, py = (pts[id][1] - vy) * s, half = sw <= 760 ? 82 : 130;
+        const edge = px < half ? 'l' : px > sw - half ? 'r' : '';
         /* on a phone the heading covers the top of the stage, so a pin in its upper part shows its photo below */
-        const card = py < (sw <= 760 ? sh * .45 : 210) ? 'below' : 'above', edge = px < half ? 'l' : px > sw - half ? 'r' : '';
+        let card = py < (sw <= 760 ? sh * .45 : 210) ? 'below' : 'above';
+        /* on a wider screen the photo must never sit over the heading's words: when the usual side would cover
+           them, take the other side; when both would, the side that covers less */
+        if (sw > 760 && copyBox) {
+          const W = 240, H = 150, gap = 34;
+          const left = edge === 'l' ? px - 22 : edge === 'r' ? px - W + 22 : px - W / 2;
+          const cover = (c: string) => {
+            const top = c === 'above' ? py - gap - H : py + gap, bottom = top + H;
+            const ox = Math.max(0, Math.min(left + W, copyBox.right) - Math.max(left, copyBox.left));
+            const oy = Math.max(0, Math.min(bottom, copyBox.bottom) - Math.max(top, copyBox.top));
+            return ox * oy + (top < 0 || bottom > sh ? W * H : 0);
+          };
+          const other = card === 'above' ? 'below' : 'above';
+          if (cover(card) > 0 && cover(other) < cover(card)) card = other;
+        }
         if (el.dataset.card !== card) el.dataset.card = card;
         if (el.dataset.edge !== edge) el.dataset.edge = edge;
       }
